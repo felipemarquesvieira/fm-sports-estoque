@@ -1,36 +1,49 @@
 # FM SPORTS — Sistema de Gerenciamento de Estoque
 
-Sistema web desenvolvido para gerenciamento de estoque da FM SPORTS, loja especializada em camisas de futebol.
+Sistema web desenvolvido para gerenciamento de estoque da **FM SPORTS**, loja especializada em camisas de futebol.
 
-## 📌 Sobre o projeto
+## 🌐 Acesse o sistema
 
-O sistema permite controlar os produtos cadastrados, visualizar informações do estoque e realizar operações de cadastro, edição, exclusão e pesquisa de produtos.
+**[Abrir Dashboard FM SPORTS](https://fm-sports-estoque.onrender.com)**
 
-O projeto foi desenvolvido com foco em organização, praticidade e uma interface moderna baseada na identidade visual da FM SPORTS.
+## 📊 Funcionalidades
 
-## 🚀 Funcionalidades
-
-- Cadastro de produtos
-- Edição de produtos
-- Exclusão de produtos
-- Pesquisa de produtos
-- Visualização da quantidade total de produtos
-- Visualização das unidades em estoque
-- Identificação de estoque baixo
-- Cálculo do valor total do estoque
-- Interface responsiva
-- Dashboard com identidade visual da FM SPORTS
+* Cadastro de produtos
+* Edição de produtos
+* Exclusão de produtos
+* Pesquisa de produtos
+* Controle de quantidade em estoque
+* Indicador de estoque baixo
+* Cálculo do valor total do estoque
+* Dashboard administrativo
+* Identidade visual personalizada da FM SPORTS
+* Sistema disponível online
 
 ## 🛠️ Tecnologias utilizadas
 
-- Python
-- Flask
-- SQLite
-- HTML5
-- CSS3
-- JavaScript
+### Frontend
 
-## 📂 Estrutura do projeto
+* HTML5
+* CSS3
+* JavaScript
+
+### Backend
+
+* Python
+* Flask
+* Flask-CORS
+
+### Banco de dados
+
+* SQLite
+
+### Versionamento e Deploy
+
+* Git
+* GitHub
+* Render
+
+## 📁 Estrutura do projeto
 
 ```text
 fm-sports-estoque/
@@ -42,9 +55,22 @@ fm-sports-estoque/
 │
 ├── frontend/
 │   ├── index.html
+│   ├── logo.jpg
 │   ├── script.js
-│   ├── style.css
-│   └── logo.jpg
+│   └── style.css
 │
 ├── .gitignore
 └── README.md
+```
+
+## 🎯 Objetivo
+
+O projeto tem como objetivo facilitar o controle e a organização do estoque da FM SPORTS, permitindo o gerenciamento dos produtos por meio de uma interface web simples, moderna e responsiva.
+
+## 👨‍💻 Desenvolvedor
+
+**Felipe Marques Vieira**
+
+---
+
+**FM SPORTS © 2026**

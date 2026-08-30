@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>FM SPORTS | Gestão de Estoque</title>
+
+<link rel="stylesheet" href="style.css">
+```
+
+</head>
+
+<body>
+
+```
+<!-- MENU LATERAL -->
+<aside class="sidebar">
+
+    <div class="logo">
+    <img src="logo.jpg" alt="FM SPORTS">
+</div>
+
+    <nav class="menu">
+        <button type="button">📊 Dashboard</button>
+        <button type="button">📦 Estoque</button>
+        <button type="button">👕 Produtos</button>
+        <button type="button">⚙️ Configurações</button>
+    </nav>
+
+</aside>
+
+
+<!-- CONTEÚDO PRINCIPAL -->
+<main class="main">
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div>
+            <h2>Gerenciamento de Estoque</h2>
+            <p>Controle de produtos da FM SPORTS</p>
+        </div>
+
+        <button id="btnNovoProduto" class="btn-novo">
+            + Novo Produto
+        </button>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <section class="cards">
+
+        <div class="card">
+            <span>Total de Produtos</span>
+            <h3 id="totalProdutos">0</h3>
+        </div>
+
+        <div class="card">
+            <span>Unidades em Estoque</span>
+            <h3 id="totalUnidades">0</h3>
+        </div>
+
+        <div class="card">
+            <span>Estoque Baixo</span>
+            <h3 id="estoqueBaixo">0</h3>
+        </div>
+
+        <div class="card">
+            <span>Valor do Estoque</span>
+            <h3 id="valorEstoque">R$ 0,00</h3>
+        </div>
+
+    </section>
+
+
+    <!-- ESTOQUE -->
+    <section class="box">
+
+        <div class="box-header">
+
+            <div>
+                <h3>Produtos em Estoque</h3>
+                <p>Gerencie todos os produtos cadastrados.</p>
+            </div>
+
+        </div>
+
+
+        <!-- BUSCA -->
+        <div class="busca">
+
+            <input
+                type="text"
+                id="campoBusca"
+                placeholder="🔎 Pesquisar produto..."
+            >
+
+        </div>
+
+
+        <!-- TABELA -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Tamanho</th>
+                        <th>Quantidade</th>
+                        <th>Preço</th>
+                        <th>Ação</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="listaProdutos"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="tituloModal">Novo Produto</h2>
+                <p>Preencha os dados do produto.</p>
+            </div>
+
+            <button
+                type="button"
+                id="fecharModal"
+                class="fechar-modal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- FORMULÁRIO -->
+        <form id="formProduto">
+
+            <input
+                type="hidden"
+                id="produtoId"
+            >
+
+
+            <label for="nome">
+                Nome do produto
+            </label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Ex.: Camisa Corinthians 2026"
+                required
+            >
+
+
+            <label for="categoria">
+                Categoria
+            </label>
+
+            <input
+                type="text"
+                id="categoria"
+                placeholder="Ex.: Futebol"
+                required
+            >
+
+
+            <label for="tamanho">
+                Tamanho
+            </label>
+
+            <input
+                type="text"
+                id="tamanho"
+                placeholder="Ex.: M"
+                required
+            >
+
+
+            <label for="quantidade">
+                Quantidade
+            </label>
+
+            <input
+                type="number"
+                id="quantidade"
+                placeholder="Ex.: 10"
+                min="0"
+                required
+            >
+
+
+            <label for="preco">
+                Preço
+            </label>
+
+            <input
+                type="number"
+                id="preco"
+                placeholder="Ex.: 149.90"
+                step="0.01"
+                min="0"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="btn-salvar"
+            >
+                Salvar Produto
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+```
+
+</body>
+
+</html>

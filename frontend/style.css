@@ -1,0 +1,711 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #001A4D;
+    --azul-2: #002B73;
+    --dourado: #FFC300;
+    --branco: #FFFFFF;
+    --fundo: #F4F6FA;
+    --texto: #172033;
+    --cinza: #6B7280;
+    --borda: #E5E7EB;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 255px;
+    height: 100vh;
+    background: linear-gradient(
+        180deg,
+        #001A4D 0%,
+        #001338 100%
+    );
+    padding: 32px 18px;
+    color: white;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+}
+
+/* LOGO */
+
+.logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.logo img {
+    width: 150px;
+    max-height: 100px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* MENU */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 15px 17px;
+    text-align: left;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.menu button:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--dourado);
+    transform: translateX(4px);
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.main {
+    margin-left: 255px;
+    padding: 38px 40px;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    color: var(--azul);
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+/* =========================
+   BOTÃO NOVO PRODUTO
+========================= */
+
+.btn-novo {
+    background: var(--azul);
+    color: white;
+    border: none;
+    padding: 13px 21px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 26, 77, 0.18);
+    transition: all 0.2s ease;
+}
+
+.btn-novo:hover {
+    background: var(--azul-2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 26, 77, 0.22);
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    position: relative;
+    background: white;
+    min-height: 135px;
+    padding: 22px 23px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.035);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.055);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    top: -35px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 195, 0, 0.08);
+    border-radius: 50%;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+.card span {
+    position: relative;
+    z-index: 2;
+    color: var(--cinza);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card h3 {
+    position: relative;
+    z-index: 2;
+    color: var(--azul);
+    font-size: 28px;
+    margin-top: 13px;
+    font-weight: 800;
+}
+
+/* =========================
+   BOX ESTOQUE
+========================= */
+
+.box {
+    background: white;
+    padding: 27px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.035);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.055);
+}
+
+.box-header {
+    margin-bottom: 22px;
+}
+
+.box-header h3 {
+    color: var(--azul);
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.box-header p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* =========================
+   BUSCA
+========================= */
+
+.busca {
+    margin-bottom: 20px;
+}
+
+.busca input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #FAFBFC;
+    transition: all 0.2s ease;
+}
+
+.busca input:focus {
+    background: white;
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.13);
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    background: var(--azul);
+    color: white;
+    padding: 14px 15px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #EEF0F3;
+    font-size: 14px;
+    color: #374151;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #F8FAFF;
+}
+
+/* =========================
+   AÇÕES
+========================= */
+
+.acoes {
+    display: flex;
+    gap: 7px;
+}
+
+.btn-editar,
+.btn-excluir {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-editar {
+    background: #EAF0FF;
+    color: var(--azul);
+}
+
+.btn-excluir {
+    background: #FFEAEA;
+    color: #C62828;
+}
+
+.btn-editar:hover {
+    background: #D9E5FF;
+}
+
+.btn-excluir:hover {
+    background: #FFD8D8;
+}
+
+/* ESTOQUE BAIXO */
+
+.estoque-alerta {
+    color: #C62828 !important;
+    font-weight: 800;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 11, 30, 0.68);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 16px;
+    padding: 27px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
+    animation: aparecer 0.18s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--azul);
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.modal-header p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.fechar-modal {
+    background: transparent;
+    border: none;
+    color: #6B7280;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 3px;
+    transition: 0.2s;
+}
+
+.fechar-modal:hover {
+    color: #C62828;
+    transform: rotate(5deg);
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+form label {
+    margin-top: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #374151;
+}
+
+form input {
+    padding: 12px 13px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+form input:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.12);
+}
+
+/* =========================
+   SALVAR
+========================= */
+
+.btn-salvar {
+    margin-top: 18px;
+    background: var(--azul);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-salvar:hover {
+    background: var(--azul-2);
+    transform: translateY(-1px);
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1150px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 22px;
+    }
+
+    .logo {
+        margin-bottom: 22px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu button {
+        width: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-novo {
+        width: 100%;
+    }
+
+    .box {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   FM SPORTS — IDENTIDADE PREMIUM
+========================================= */
+
+/* Sidebar com profundidade */
+.sidebar {
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 195, 0, 0.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #001A4D 0%,
+            #000F2E 100%
+        );
+}
+
+/* Logo integrada ao menu */
+.logo {
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #FFC300,
+        transparent
+    );
+    opacity: 0.8;
+}
+
+.logo img {
+    width: 155px;
+    max-height: 105px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.35));
+}
+
+/* Menu ativo / destaque */
+.menu button:first-child {
+    background: rgba(255, 195, 0, 0.12);
+    color: #FFC300;
+    border-left: 3px solid #FFC300;
+}
+
+/* Hover mais premium */
+.menu button:hover {
+    background: rgba(255, 195, 0, 0.10);
+    color: #FFC300;
+    transform: translateX(5px);
+}
+
+/* Cabeçalho */
+.header {
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 65px;
+    height: 3px;
+    background: #FFC300;
+    border-radius: 10px;
+}
+
+.header h2 {
+    letter-spacing: -0.5px;
+}
+
+/* Botão novo produto */
+.btn-novo {
+    background: linear-gradient(
+        135deg,
+        #001A4D,
+        #002B73
+    );
+    border: 1px solid rgba(255, 195, 0, 0.35);
+}
+
+.btn-novo:hover {
+    background: linear-gradient(
+        135deg,
+        #002B73,
+        #001A4D
+    );
+    border-color: #FFC300;
+}
+
+/* Cards */
+.card {
+    border-top: 3px solid rgba(255, 195, 0, 0.65);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45px;
+    height: 3px;
+    background: #FFC300;
+}
+
+/* Card com valor */
+.card h3 {
+    letter-spacing: -0.5px;
+}
+
+/* Caixa principal */
+.box {
+    border-top: 3px solid rgba(0, 26, 77, 0.9);
+}
+
+/* Cabeçalho da tabela */
+th {
+    background: linear-gradient(
+        90deg,
+        #001A4D,
+        #002B73
+    );
+}
+
+th:first-child {
+    border-left: 3px solid #FFC300;
+}
+
+/* Linha da tabela */
+tbody tr {
+    transition: all 0.18s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255, 195, 0, 0.045);
+}
+
+/* Campo de busca */
+.busca input:focus {
+    border-color: #FFC300;
+}
+
+/* Botão salvar */
+.btn-salvar {
+    background: linear-gradient(
+        135deg,
+        #001A4D,
+        #002B73
+    );
+    border: 1px solid rgba(255, 195, 0, 0.35);
+}
+
+.btn-salvar:hover {
+    background: #001A4D;
+    border-color: #FFC300;
+}
+
+/* Modal */
+.modal-content {
+    border-top: 4px solid #FFC300;
+}
+
+/* Scrollbar premium */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EEF1F6;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #001A4D;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #002B73;
+}
